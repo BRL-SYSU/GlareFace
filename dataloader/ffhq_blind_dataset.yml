@@ -1,0 +1,27 @@
+# dataset and data loader settings
+datasets:
+  train:
+    name: FFHQ
+    type: FFHQBlindDataset
+    dataroot_gt_train: trainset/HR
+    dataroot_gt_val: valset/HR
+    io_backend:
+      type: disk
+
+    in_size: 512
+    gt_size: 512
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+    use_hflip: true
+    use_corrupt: true
+
+    # large degradation in stageII
+    blur_kernel_size: 41
+    kernel_list: ['iso', 'aniso']
+    kernel_prob: [0.5, 0.5]
+    blur_sigma: [0.1, 15]
+    downsample_range: [1, 30]
+    noise_range: [0, 20]
+    jpeg_range: [30, 95]
+
+    latent_gt_path: ~

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.idea/
+.vscode/
+.venv/
+*.pth
+*.pt
+*.safetensors
+checkpoints/
+results/
+trainset/
+valset/
+testset*/
+
+wandb/
