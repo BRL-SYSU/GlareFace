@@ -1,10 +1,17 @@
-# GlareFace
+# GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration
 
-<!-- Paper title and badges -->
+[![arXiv:2612.32835](https://img.shields.io/badge/arXiv-2612.32835-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.32835)
+[![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Model-FFD21E)](https://huggingface.co/htfth/GlareFace)
 
-<!-- Method overview figure -->
+<!--
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-235789)](AAAI_PAPER_URL)
+-->
 
-<!-- Abstract -->
+![GLARE-Face framework figure](assets/GlareFace-framework.png)
+
+Blind Face Restoration (BFR) is inherently ill-posed, requiring effective auxiliary guidance to recover faithful high-frequency details. Although Visual Autoregressive (VAR) models excel at coarse-to-fine image generation, their potential for BFR remains largely unexplored. Directly adapting VAR to BFR faces two critical issues: (1) prediction errors propagate and accumulate across scales, making restoration prone to collapse under severe degradations; and (2) parallel token prediction within each scale overlooks local spatial dependencies, resulting in structural inconsistencies. To address these issues, we propose GLARE-Face, a global-to-local DINO-guided VAR framework with a context-aware masked autoregressive refiner at each scale. Specifically, global DINO features guide coarse-to-fine inter-scale generation, while local DINO features provide context-aware initialization for masked tokens, enabling the refiner to better capture intra-scale spatial dependencies and reduce prediction ambiguity. Extensive experiments on synthetic and real-world datasets verify the effectiveness of our method.
+
+---
 
 ## Directory layout
 
@@ -36,23 +43,23 @@ GlareFace/
 
 | Dataset | Directory | Download |
 | --- | --- | --- |
-| FFHQ | `trainset/HR/`, `valset/HR/` | [FFHQ](https://github.com/nvlabs/ffhq-dataset) |
-| CelebA | `testset/celeba_512_test/{LR,HR}/` | TODO |
-| LFW-Test | `testset/lfw-test/LR/` | TODO |
-| Wider-Test | `testset/wider-test/LR/` | TODO |
+| FFHQ | `trainset/HR/` | [FFHQ](https://github.com/nvlabs/ffhq-dataset) |
+| CelebA | `valset/HR/`, `testset/celeba_512_test/{LR,HR}/` | [HQ](https://huggingface.co/datasets/htfth/GlareFace/resolve/main/CelebA-HQ.zip), [Mild](https://huggingface.co/datasets/htfth/GlareFace/resolve/main/CelebA-mild.zip), [Moderate](https://huggingface.co/datasets/htfth/GlareFace/resolve/main/CelebA-moderate.zip), [Heavy](https://huggingface.co/datasets/htfth/GlareFace/resolve/main/CelebA-heavy.zip) |
+| LFW-Test | `testset/LFW-Test/LR/` | [LFW-Test.zip](https://huggingface.co/datasets/htfth/GlareFace/resolve/main/LFW-Test.zip) |
+| Wider-Test | `testset/Wider-Test/LR/` | [Wider-Test.zip](https://huggingface.co/datasets/htfth/GlareFace/resolve/main/Wider-Test.zip) |
 
 ## Checkpoints
 
-Place the files in `checkpoints/`. Inference only requires `GlareFace.pth`.
+Place the files in `checkpoints/`.
 
 | File | Description | Download |
 | --- | --- | --- |
 | `VARSR_C2I.pth` | VAR initialization | [VARSR](https://huggingface.co/qyp2000/VARSR) |
-| `VAR_face.pth` | Stage I checkpoint | TODO |
-| `GlareFace.pth` | Stage II checkpoint | TODO |
-| `vqvae_finetuned.pth` | VQ-VAE finetuned on FFHQ | TODO |
+| `VAR_face.pth` | Stage I checkpoint | [Hugging Face](https://huggingface.co/htfth/GlareFace/resolve/main/VAR_face.pth) |
+| `GlareFace.pth` | Stage II checkpoint | [Hugging Face](https://huggingface.co/htfth/GlareFace/resolve/main/GlareFace.pth) |
+| `vqvae_finetuned.pth` | VQ-VAE finetuned on FFHQ | [Hugging Face](https://huggingface.co/htfth/GlareFace/resolve/main/vqvae_finetuned.pth) |
 | `dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth` | DINOv3 | [DINOv3](https://github.com/facebookresearch/dinov3) |
-| `ffhq_stats.npz` | FFHQ reference statistics for FID | TODO |
+| `ffhq_stats.npz` | FFHQ reference statistics for FID | [Hugging Face](https://huggingface.co/htfth/GlareFace/resolve/main/ffhq_stats.npz) |
 
 ## Environment
 
@@ -97,4 +104,14 @@ We thank the authors of [VAR](https://github.com/FoundationVision/VAR), [VARSR](
 
 ## Citation
 
-<!-- BibTeX -->
+```bibtex
+@misc{hu2026glarefaceglobaltolocaldinoguidedvisual,
+      title={GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration},
+      author={Tingfeng Hu and Feixiang He and Wenzhe Zhen and Shuiwang Li and Dan Zeng},
+      year={2026},
+      eprint={2612.32835},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.32835},
+}
+```

@@ -56,6 +56,14 @@ class ControlNetConditioningEmbedding(nn.Module):
         return embedding
 
 
+def restore_dinov3(var_state, dino_path):
+    # Older checkpoints already contain the frozen backbone.
+    if any(key.startswith('dinov3.') for key in var_state):
+        return
+    weights = torch.load(dino_path, map_location='cpu', weights_only=True)
+    var_state.update({f'dinov3.{key}': value for key, value in weights.items()})
+
+
 def load_dinov3(dino_path):
     model = vit_large(
         pos_embed_rope_rescale_coords=2,
@@ -245,6 +253,9 @@ class VAR_RoPE(nn.Module):
             for module in training_modules:
                 for p in module.parameters():
                     p.requires_grad = True
+
+    def checkpoint_state_dict(self):
+        return {k: v for k, v in self.state_dict().items() if not k.startswith('dinov3.')}
 
     def get_logits(
         self,

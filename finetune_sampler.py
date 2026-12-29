@@ -101,6 +101,7 @@ def build_everything(args: arg_util.Args):
     from torch.nn.parallel import DistributedDataParallel as DDP
 
     from models import VQVAE, build_var
+    from models.var import restore_dinov3
     from mp_trainer import MaskPredictionTrainer
     from utils.amp_sc import AmpOptimizer
     from utils.lr_control import filter_params
@@ -135,6 +136,7 @@ def build_everything(args: arg_util.Args):
         var_state = torch.load(args.var_pretrain_path, map_location='cpu', weights_only=True, mmap=True)['trainer'][
             'var_wo_ddp'
         ]
+        restore_dinov3(var_state, args.dino_path)
         missing, unexpected = var_wo_ddp.load_state_dict(var_state, strict=False)
         # A VAR checkpoint lacks only the mask prediction branch.
         expected = {name for name, p in var_wo_ddp.named_parameters() if p.requires_grad}

@@ -9,6 +9,7 @@ from tqdm import tqdm
 import dist
 from dataloader.testdataset import TestDataset_LR
 from models import build_var
+from models.var import restore_dinov3
 from myutils.wavelet_color_fix import adain_color_fix
 from utils import arg_util
 from utils.data_sampler import EvalDistributedSampler
@@ -66,6 +67,7 @@ def main(args: arg_util.Args):
         torch.load(vae_ckpt, map_location='cpu', weights_only=True)['vae'] if vae_ckpt else model_state['vae_local']
     )
     vae.load_state_dict(vae_state, strict=True)
+    restore_dinov3(model_state['var_wo_ddp'], args.dino_path)
     var.load_state_dict(model_state['var_wo_ddp'], strict=True)
     del vae_state, model_state
     vae.eval()

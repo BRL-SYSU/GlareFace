@@ -218,7 +218,7 @@ class MaskPredictionTrainer(object):
             if m is not None:
                 if hasattr(m, '_orig_mod'):
                     m = m._orig_mod
-                state[k] = m.state_dict()
+                state[k] = m.checkpoint_state_dict() if k == 'var_wo_ddp' else m.state_dict()
         return state
 
     def load_state_dict(self, state, strict=True, skip_vae=False):
@@ -229,7 +229,7 @@ class MaskPredictionTrainer(object):
             if m is not None:
                 if hasattr(m, '_orig_mod'):
                     m = m._orig_mod
-                ret = m.load_state_dict(state[k], strict=strict)
+                ret = m.load_state_dict(state[k], strict=strict or k == 'var_wo_ddp')
                 if ret is not None:
                     missing, unexpected = ret
                     print(f'[VARTrainer.load_state_dict] {k} missing:  {missing}')

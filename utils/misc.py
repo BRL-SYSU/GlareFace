@@ -261,7 +261,10 @@ def auto_resume(args: arg_util.Args, pattern='ckpt*.pth') -> Tuple[List[str], in
         return info, 0, 0, {}, {}
     else:
         info.append(f'[auto_resume] load ckpt from @ {all_ckpt[0]} ...')
+        from models.var import restore_dinov3
+
         ckpt = torch.load(all_ckpt[0], map_location='cpu', weights_only=True)
+        restore_dinov3(ckpt['trainer']['var_wo_ddp'], args.dino_path)
         ep, it = ckpt['epoch'], ckpt['iter']
         info.append(f'[auto_resume success] resume from ep{ep}, it{it}')
         return info, ep, it, ckpt['trainer'], ckpt['args']
